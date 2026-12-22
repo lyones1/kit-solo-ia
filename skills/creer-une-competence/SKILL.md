@@ -3,12 +3,19 @@ name: creer-une-competence
 description: Transforme un travail que l'utilisateur refait souvent en « compétence » (un skill) que Claude refera tout seul ensuite ; installe, améliore, liste ou retire aussi des compétences. À lancer tout seul dès que l'utilisateur dit « fais-en une compétence », « je refais toujours ça », « installe cette compétence » (avec un lien), « supprime cette compétence », ou qu'une compétence se trompe. Propose-le toi-même quand une même tâche vient d'être faite deux fois.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « creer-une-competence » : tu expliques une fois, je saurai le refaire.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Une compétence est un dossier qui contient un fichier `SKILL.md` : il apprend à Claude une manière de travailler qu'il applique ensuite de lui-même. Parle en français, court, sans jargon (dis « pour tous tes dossiers » ou « seulement dans ton cerveau », jamais « lien symbolique » ni « dépôt »).
 
 ## Où vit une compétence
 Toujours **une seule source**, jamais deux copies.
 - **Pour tous les dossiers** (par défaut) : `~/.claude/skills/<nom>/` (Windows : `%USERPROFILE%\.claude\skills\<nom>\`).
 - **Seulement pour le cerveau ou un projet** : `<dossier>/.claude/skills/<nom>/`.
+
+Pour que la compétence marche aussi avec Codex, pose la même copie dans `.agents/skills/<nom>/` (dossier ou compte utilisateur selon le choix).
 
 ## Créer
 1. Demande en un seul message ce qu'elle doit faire et 2 ou 3 phrases que l'utilisateur dirait pour la lancer. Si la conversation vient de faire ce travail, propose la compétence à partir de ce que tu as fait et fais confirmer.

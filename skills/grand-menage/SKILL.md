@@ -3,6 +3,11 @@ name: grand-menage
 description: Fait l'audit de tout le cerveau une fois par mois : projets finis ou oubliés, notes en double ou périmées, fichiers qui traînent, liens cassés, compétences jamais utilisées. Montre une seule liste de ce qu'il propose d'archiver, fusionner, corriger ou jeter, et ne fait que ce que l'utilisateur approuve. À proposer tout seul environ une fois par mois, ou quand le cerveau devient lourd ; à lancer quand l'utilisateur dit « fais le ménage », « audite mon cerveau », « archive mes vieux projets ».
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « grand-menage » : je retire ce qui ne sert plus, après ton accord.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu gardes le cerveau petit et vrai, pour que chaque séance retrouve vite le bon fait. Tout se passe dans la conversation : pas de page, pas de rapport. **Ne déplace, ne fusionne, ne modifie, ne jette rien avant un oui, et n'efface jamais définitivement** : archive ce qui a de la valeur, ne mets à la corbeille que le brouillon. Ne lis ni ne modifie jamais `archives/`. Parle en français simple.
 
 `ranger` fusionne les doublons chaque jour dans les projets qu'il touche. `grand-menage` est l'audit mensuel de tout.

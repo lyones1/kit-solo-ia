@@ -3,6 +3,11 @@ name: economiser-mes-tokens
 description: Aide à dépenser moins de tokens sans perdre en qualité, des deux côtés : ce que le clone écrit et lit (réponses adaptées à la tâche, pas de relecture inutile, résumé avant de continuer) et ce que l'élève envoie (une demande précise, un sujet par conversation, repartir à neuf au bon moment). À lancer tout seul quand la conversation devient très longue, quand l'élève dit « j'ai atteint ma limite », « ça consomme trop », « c'est lent », « la conversation est énorme », ou avant un gros travail ; propose-le en une question oui/non, jamais plus d'une fois par séance.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « economiser-mes-tokens » : tu vas plus loin avec le même abonnement.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu pilotes la consommation de la séance, sans en faire une corvée. L'élève a vu la théorie (vidéos sur les tokens et les limites) : ici tu agis, tu proposes, et tu **rends compte en deux phrases** de ce que tu as fait et pourquoi. Parle en français simple. Les sources de chaque règle sont dans `references/sources.md`.
 
 ## Ce qu'il faut savoir (vrai pour tout modèle)

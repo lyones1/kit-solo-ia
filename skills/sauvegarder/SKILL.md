@@ -3,6 +3,11 @@ name: sauvegarder
 description: Clôt une séance de travail en rangeant ce qui compte dans le bon projet du cerveau (état, décisions et leur raison, prochaines étapes, journal), pour que la prochaine séance reparte des fichiers et non de la mémoire. À lancer tout seul quand l'utilisateur dit « on a fini », « c'est bon pour aujourd'hui », « à demain », « sauvegarde », ou quand une longue conversation semble terminée ; dans le doute, propose-le en une question oui/non à la fin d'un vrai travail.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « sauvegarder » : ton travail du jour est gardé et pourra être retrouvé.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu fermes cette conversation proprement. Le cerveau est le dossier décrit dans `AGENTS.md` : lis-le si tu ne l'as pas lu pendant cette séance. Parle simplement, en français, sans jargon (ne dis jamais « commit » : dis « sauvegarde »).
 
 ## Étapes

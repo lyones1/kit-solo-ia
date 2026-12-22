@@ -3,6 +3,11 @@ name: ranger
 description: Range tout le cerveau comme le sommeil range la mémoire : fusionne les doublons, corrige ce qui n'est plus vrai, remplace « demain » par la vraie date, range les lignes du journal dans les bons projets, et garde l'AGENTS.md court. Ne sauvegarde rien sans un oui. Se propose dès que le cerveau a grossi ou que plusieurs sauvegardes se sont accumulées. Se lance aussi quand l'utilisateur dit « range le cerveau », « fais le ménage dans mes notes », « mets de l'ordre ».
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « ranger » : je remets ta mémoire au propre, pour des réponses plus justes.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 `sauvegarder` range une conversation juste après qu'elle se termine. `ranger` est la passe lente, plus tard, sur tout ce qui a été sauvegardé depuis le dernier rangement, pour que le cerveau reste vrai et court au lieu de grossir à chaque séance. Le cerveau est le dossier décrit dans l'`AGENTS.md` : lis-le d'abord. Parle en français simple.
 
 ## Étapes

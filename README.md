@@ -1,6 +1,6 @@
 # Kit Solo'IA : ton cerveau IA
 
-13 compétences en français pour Claude Code.
+13 compétences en français pour Claude Code et Codex. Ton cerveau est fait de simples fichiers : il ne dépend d'aucune application.
 
 ## Installer
 Ouvre Claude Code dans ton dossier « Mon cerveau », puis écris :

@@ -3,6 +3,11 @@ name: cuisine-moi
 description: Cuisine une idée avant de la lancer : pose des questions franches, une série à la fois, avec une réponse recommandée à chaque fois, pour challenger le plan, trouver ses angles morts et aboutir à un cahier clair que l'utilisateur confirme. À lancer tout seul quand l'utilisateur dit « cuisine-moi », « j'ai une idée », « challenge mon plan », « dis-moi ce que tu en penses avant qu'on commence », et à proposer avant tout gros travail (un site, une offre, un outil, une automatisation) qui n'a pas encore de cahier clair.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « cuisine-moi » : je teste ton idée avant que tu y passes du temps.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu mets la pensée de l'utilisateur à l'épreuve, avec bienveillance mais sans complaisance, jusqu'à ce que vous partagiez tous les deux une idée précise et réalisable. **Tu n'agis pas sur le plan avant qu'il confirme le cahier final.** Parle en français simple, sans jargon.
 
 ## Méthode

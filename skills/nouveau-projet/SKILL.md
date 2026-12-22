@@ -3,6 +3,11 @@ name: nouveau-projet
 description: Crée un nouveau projet dans le cerveau après une courte interview (de quoi il s'agit, l'objectif, où il en est, ce qui existe, les prochaines étapes), au bon endroit, avec son About.md et sa Roadmap.md. À lancer tout seul quand l'utilisateur dit « nouveau projet », « je veux me lancer dans X », « j'ai une idée », ou apporte un travail qui ne rentre dans aucun projet existant.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « nouveau-projet » : ton chantier a sa place et sa prochaine étape.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu transformes une idée ou un nouveau travail en dossier de projet que n'importe quelle séance future peut reprendre à partir d'un seul fichier. Parle en français, **une question courte à la fois**, sans jargon.
 
 ## Étapes

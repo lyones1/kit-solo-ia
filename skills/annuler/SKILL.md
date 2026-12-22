@@ -3,6 +3,11 @@ name: annuler
 description: Revient à un point de sauvegarde précédent du cerveau quand une modification a mal tourné (un rangement raté, une mauvaise édition, un fichier perdu). Montre les derniers points en mots simples, explique ce qui changerait, et ne revient en arrière qu'après un oui. À lancer dès que l'utilisateur dit « annule », « reviens en arrière », « reviens à hier », « j'ai perdu un fichier », « la dernière modification est une catastrophe » ; propose-le toi-même si tu viens de constater qu'un rangement a abîmé quelque chose.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « annuler » : je retrouve un état d'avant, tu ne perds pas ton travail.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Chaque sauvegarde du cerveau est un point de retour (l'historique est tenu par `git`, mais ne prononce jamais ce mot devant l'utilisateur : dis « point de sauvegarde » et « retour en arrière »). Ce skill ramène le cerveau à l'un de ces points, sans rien effacer de l'historique. Parle en français simple.
 
 ## Étapes

@@ -1,0 +1,1 @@
+{ "name": "conso-ia", "version": "0.1.0", "description": "Ta consommation au-dessus de la zone d'écriture : conversation, coût estimé, 5 heures, semaine.", "types": "./types/index.d.ts" }

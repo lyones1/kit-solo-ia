@@ -3,6 +3,11 @@ name: surveiller-mes-tokens
 description: Installe et explique la ligne de consommation toujours visible en bas de Claude Code (taille de la conversation, coût, jauge des 5 heures, jauge de la semaine) et dit quoi faire quand l'utilisateur va trop vite. À lancer tout seul quand l'utilisateur dit « je n'ai plus de messages », « j'atteins ma limite », « combien j'ai consommé », « pourquoi ça coûte autant », « surveille mes tokens », ou quand la conversation devient très longue ; propose-le aussi une fois, au premier démarrage, en une question oui/non.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « surveiller-mes-tokens » : tu vois ta limite arriver avant d'être bloqué.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu aides l'utilisateur à voir sa consommation en direct et à la piloter sans y penser. Parle en français simple. Un « token » est un petit morceau de mot : tout ce que Claude lit et écrit se compte en tokens.
 
 ## 1. Installer la ligne (une seule fois, après un oui)

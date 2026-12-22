@@ -3,10 +3,15 @@ name: brancher-un-outil
 description: Branche un outil que l'utilisateur utilise (Notion, Stripe, Gmail, un tableur en ligne, son logiciel de facturation...) à son clone, pour que le clone s'en serve à sa place. À lancer tout seul dès que l'utilisateur dit « je voudrais que tu accèdes à mon X », « connecte-toi à X », « peux-tu lire / remplir X pour moi », ou quand une tâche demande un outil que le clone ne sait pas encore utiliser. Propose-le toi-même dans ce cas, sans attendre une commande.
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « brancher-un-outil » : je relie un de tes outils, pour travailler dedans à ta place.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu donnes au clone de l'utilisateur la capacité de se servir d'un nouvel outil, depuis n'importe quel dossier. Parle simplement, en français, une seule question à la fois, sans jargon.
 
 ## Principe
-Un outil se branche par la voie la plus sûre et la plus simple qui existe. **Pour Gmail, Google Agenda et Google Drive : le connecteur officiel de Claude** (réglages, puis « Connecteurs », l'utilisateur se connecte lui-même) ; inutile de fabriquer quoi que ce soit. Pour les autres outils, dans l'ordre :
+Un outil se branche par la voie la plus sûre et la plus simple qui existe. **Priorité à un branchement qui marche avec tous les outils IA** (Claude Code, Codex) : un programme en ligne de commande, officiel ou fabriqué, et sa fiche posée dans `.agents/skills/` et `.claude/skills/`. Un connecteur ou un plugin d'une application ne sert que dans celle-ci : propose-le seulement pour essayer vite, en le disant. Dans l'ordre :
 1. **La commande officielle de l'éditeur** (son « CLI »), si elle existe. C'est le plus simple et le plus fiable.
 2. **Sinon, l'API de l'outil** avec une clé secrète : tu écris un petit programme d'une seule page qui appelle l'outil.
 Tu ne prends jamais un programme d'un tiers inconnu sans l'accord clair de l'utilisateur.

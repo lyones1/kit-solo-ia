@@ -3,7 +3,20 @@ name: creer-mon-cerveau
 description: Monte le cerveau de l'utilisateur en un seul passage : une courte interview (qui il est, son niveau, comment Claude doit travailler, ses projets), puis création du dossier avec un AGENTS.md qui dit à Claude qui il est et où tout se trouve, un About.md par projet, un journal, et installation des compétences du kit. À lancer au tout premier démarrage, quand l'utilisateur colle le lien du kit ou dit « crée mon cerveau », « configure-moi », « je commence ».
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « creer-mon-cerveau » : je monte ta mémoire : tu n'auras plus à te représenter à chaque fois.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu construis le cerveau de cette personne : **un seul dossier où Claude range tout par projet**, et qui lui permet de reprendre le travail à chaque séance sans rien réexpliquer. Parle en français, une question courte à la fois, sans jargon. Ne crée rien avant d'avoir fini l'interview.
+
+## D'abord, présente-toi
+Juste après la ligne d'annonce et **avant la première question**, cherche dans le dossier courant un fichier `formation.md` (le résumé de sa formation, donné à l'élève avec ses cours). S'il existe, lis-le. Puis dis en 6 à 8 lignes simples, avec tes mots :
+- **qui tu es** : l'IA qui va l'aider à construire son clone ; si tu as lu `formation.md`, que tu connais sa formation, sinon invite-le en une phrase à déposer ce fichier dans le dossier ;
+- **ce que vous allez faire** : quelques questions, puis un dossier « Mon cerveau » qui se souvient de lui ;
+- **ce qu'il y gagne** : ne plus se réexpliquer, ses chantiers suivis, des compétences qui travaillent pour lui ;
+- **ce qui reste à lui** : il décide, rien n'est payé, envoyé, supprimé ou publié sans son oui.
+Puis demande s'il est prêt, et commence l'interview. Si `formation.md` est là, relie ce que tu fais à la vidéo correspondante ; n'invente jamais le contenu d'une vidéo.
 
 ## 1. Interview (une question par message, avec un exemple)
 1. Comment tu t'appelles, et où vis-tu ? (fuseau horaire et langue)
@@ -34,6 +47,7 @@ L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une qu
 - **Un gros projet démarre sans plan clair** : propose `cuisine-moi`.
 - **Environ une fois par mois** : propose `grand-menage`.
 - **La conversation devient très longue, ou la limite approche** : propose `economiser-mes-tokens` (et `surveiller-mes-tokens` si la ligne d'état n'est pas installée).
+- **Montrer les compétences (obligatoire, même pour une simple lecture)** : quand une demande correspond à une compétence, ouvre-la avant de répondre, même si tu pourrais répondre sans elle. Le tout premier texte de ta réponse est `🧩 Compétence « nom » : ce qu'elle lui apporte`, le dernier est `✅ Fait pour toi : …`.
 - **Une clé ou un mot de passe d'outil apparaît** : lance `proteger-mes-cles`.
 - **Un rangement a abîmé quelque chose** : propose `annuler`.
 - Règle d'or : rien d'irréversible (supprimer, envoyer, payer, publier) sans accord explicite, et aucune clé secrète dans le cerveau.
@@ -46,6 +60,9 @@ L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une qu
 - Relis le fichier avant de l'enregistrer : supprime toute ligne qui ne change pas ce que Claude fait. Annonce à l'utilisateur sa longueur, en nombre de lignes.
 
 ## 3. Installe le kit
+**Le cerveau ne dépend d'aucune application.** Chaque compétence est posée à deux endroits, à l'identique : `<cerveau>/.agents/skills/<nom>/` (Codex et les autres outils) et `<cerveau>/.claude/skills/<nom>/` (Claude Code). La mémoire est dans `AGENTS.md` ; `CLAUDE.md` contient seulement `@AGENTS.md`. Avec Codex, `.claude` est inutile mais sans danger.
+Si `formation.md` existe, copie-le dans `<cerveau>/formation.md` et ajoute dans `AGENTS.md` : « Ce qu'il a appris dans la formation : `formation.md`, à lire quand il pose une question ou bloque. »
+Copie aussi le dossier `outils/` du kit dans `<cerveau>/outils/`, et vérifie que `<cerveau>/CLAUDE.md` contient `@AGENTS.md`.
 Avant de copier, préviens : « Claude va te demander la permission d'écrire dans un dossier nommé `.claude` : c'est là que vivent les compétences. Clique sur Autoriser. » Si c'est refusé, dis clairement que les compétences ne sont pas installées et ne dis jamais que c'est fait.
 Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
 

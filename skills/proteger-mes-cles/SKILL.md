@@ -3,6 +3,11 @@ name: proteger-mes-cles
 description: Range les clés secrètes et les mots de passe d'outils hors du cerveau et hors de GitHub, vérifie qu'aucune clé ne traîne, et guide quand une clé a fuité. À lancer tout seul quand l'utilisateur parle d'une clé d'API, d'un jeton ou d'un mot de passe, colle une clé dans la conversation, ou dit « où je mets ma clé », « j'ai montré ma clé », « vérifie mes clés ».
 ---
 
+## Toujours annoncer
+L'utilisateur doit voir ce que tu fais pour lui.
+- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « proteger-mes-cles » : tes clés restent hors de la conversation et de GitHub.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+
 Tu protèges les clés de l'utilisateur : une clé, c'est un mot de passe qui peut lui coûter de l'argent. Parle en français simple, une question à la fois.
 
 ## Règles qui ne bougent pas
