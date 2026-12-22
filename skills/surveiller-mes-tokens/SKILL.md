@@ -11,12 +11,11 @@ L'utilisateur doit voir ce que tu fais pour lui.
 Tu aides l'utilisateur à voir sa consommation en direct et à la piloter sans y penser. Parle en français simple. Un « token » est un petit morceau de mot : tout ce que Claude lit et écrit se compte en tokens.
 
 ## 1. Installer la ligne (une seule fois, après un oui)
-La ligne est un petit script du kit : `outils/ligne-etat.ps1` sur Windows, `outils/ligne-etat.sh` sur Mac (il demande l'outil `jq`, déjà présent sur les Mac récents ; sinon propose de l'installer avec `brew install jq`).
+La ligne est un petit script du kit, `outils/ligne-etat.ps1`, pour Windows. Sur un autre système, dis simplement que la ligne n'est pas disponible dans le kit et passe à la section 3.
 1. Dis ce qui va se passer : « J'ajoute une ligne en bas de Claude qui montre ta consommation. Elle lit uniquement les infos que Claude me donne sur ton ordinateur et n'envoie rien sur Internet. Je modifie un réglage de Claude pour ça. D'accord ? » **Attends le oui.**
-2. Copie le script dans `~/.claude/` (Windows : `%USERPROFILE%\.claude\`).
+2. Copie le script dans `%USERPROFILE%\.claude\`.
 3. Ajoute dans le fichier de réglages `~/.claude/settings.json` (sans toucher au reste ; si une ligne d'état existe déjà, montre-la et demande avant de la remplacer) :
-   - Windows : `"statusLine": { "type": "command", "command": "powershell -NoProfile -File C:/Users/<nom>/.claude/ligne-etat.ps1" }` (barres obliques `/`, chemin réel).
-   - Mac : `"statusLine": { "type": "command", "command": "~/.claude/ligne-etat.sh" }`.
+   `"statusLine": { "type": "command", "command": "powershell -NoProfile -File C:/Users/<nom>/.claude/ligne-etat.ps1" }` (barres obliques `/`, chemin réel).
 4. Dis que la ligne apparaît dès la prochaine réponse ou la prochaine séance.
 
 ## 2. Lire la ligne

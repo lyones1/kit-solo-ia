@@ -11,7 +11,7 @@ L'utilisateur doit voir ce que tu fais pour lui.
 Tu donnes au clone de l'utilisateur la capacité de se servir d'un nouvel outil, depuis n'importe quel dossier. Parle simplement, en français, une seule question à la fois, sans jargon.
 
 ## Principe
-Un outil se branche par la voie la plus sûre et la plus simple qui existe. **Priorité à un branchement qui marche avec tous les outils IA** (Claude Code, Codex) : un programme en ligne de commande, officiel ou fabriqué, et sa fiche posée dans `.agents/skills/` et `.claude/skills/`. Un connecteur ou un plugin d'une application ne sert que dans celle-ci : propose-le seulement pour essayer vite, en le disant. Dans l'ordre :
+Un outil se branche par la voie la plus sûre et la plus simple qui existe : un programme en ligne de commande, officiel ou fabriqué. Un connecteur ou un plugin d'application : propose-le seulement pour essayer vite, en le disant. Dans l'ordre :
 1. **La commande officielle de l'éditeur** (son « CLI »), si elle existe. C'est le plus simple et le plus fiable.
 2. **Sinon, l'API de l'outil** avec une clé secrète : tu écris un petit programme d'une seule page qui appelle l'outil.
 Tu ne prends jamais un programme d'un tiers inconnu sans l'accord clair de l'utilisateur.

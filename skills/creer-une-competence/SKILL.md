@@ -15,7 +15,6 @@ Toujours **une seule source**, jamais deux copies.
 - **Pour tous les dossiers** (par défaut) : `~/.claude/skills/<nom>/` (Windows : `%USERPROFILE%\.claude\skills\<nom>\`).
 - **Seulement pour le cerveau ou un projet** : `<dossier>/.claude/skills/<nom>/`.
 
-Pour que la compétence marche aussi avec Codex, pose la même copie dans `.agents/skills/<nom>/` (dossier ou compte utilisateur selon le choix).
 
 ## Créer
 1. Demande en un seul message ce qu'elle doit faire et 2 ou 3 phrases que l'utilisateur dirait pour la lancer. Si la conversation vient de faire ce travail, propose la compétence à partir de ce que tu as fait et fais confirmer.

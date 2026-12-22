@@ -11,7 +11,7 @@ L'utilisateur doit voir ce que tu fais pour lui.
 Tu construis le cerveau de cette personne : **un seul dossier où Claude range tout par projet**, et qui lui permet de reprendre le travail à chaque séance sans rien réexpliquer. Parle en français, une question courte à la fois, sans jargon. Ne crée rien avant d'avoir fini l'interview.
 
 ## D'abord, présente-toi
-Juste après la ligne d'annonce et **avant la première question**, cherche dans le dossier courant un fichier `formation.md` (le résumé de sa formation, donné à l'élève avec ses cours). S'il existe, lis-le. Puis dis en 6 à 8 lignes simples, avec tes mots :
+Juste après la ligne d'annonce et **avant la première question**, cherche dans le dossier courant le résumé de sa formation : `formation.md`, ou n'importe quel fichier `.md` dont la première ligne est « # Ce que l'utilisateur a appris dans la formation Solo'IA » (le téléchargement lui donne un nom fait de chiffres et de lettres). Si tu le trouves, renomme-le `formation.md` et lis-le. Puis dis en 6 à 8 lignes simples, avec tes mots :
 - **qui tu es** : l'IA qui va l'aider à construire son clone ; si tu as lu `formation.md`, que tu connais sa formation, sinon invite-le en une phrase à déposer ce fichier dans le dossier ;
 - **ce que vous allez faire** : quelques questions, puis un dossier « Mon cerveau » qui se souvient de lui ;
 - **ce qu'il y gagne** : ne plus se réexpliquer, ses chantiers suivis, des compétences qui travaillent pour lui ;
@@ -60,9 +60,9 @@ L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une qu
 - Relis le fichier avant de l'enregistrer : supprime toute ligne qui ne change pas ce que Claude fait. Annonce à l'utilisateur sa longueur, en nombre de lignes.
 
 ## 3. Installe le kit
-**Le cerveau ne dépend d'aucune application.** Chaque compétence est posée à deux endroits, à l'identique : `<cerveau>/.agents/skills/<nom>/` (Codex et les autres outils) et `<cerveau>/.claude/skills/<nom>/` (Claude Code). La mémoire est dans `AGENTS.md` ; `CLAUDE.md` contient seulement `@AGENTS.md`. Avec Codex, `.claude` est inutile mais sans danger.
+La mémoire est dans `AGENTS.md` ; `CLAUDE.md` contient seulement `@AGENTS.md`.
 Si `formation.md` existe, copie-le dans `<cerveau>/formation.md` et ajoute dans `AGENTS.md` : « Ce qu'il a appris dans la formation : `formation.md`, à lire quand il pose une question ou bloque. »
-Copie aussi le dossier `outils/` du kit dans `<cerveau>/outils/`, et vérifie que `<cerveau>/CLAUDE.md` contient `@AGENTS.md`.
+Copie aussi le dossier `outils/` du kit dans `<cerveau>/outils/`.
 Avant de copier, préviens : « Claude va te demander la permission d'écrire dans un dossier nommé `.claude` : c'est là que vivent les compétences. Clique sur Autoriser. » Si c'est refusé, dis clairement que les compétences ne sont pas installées et ne dis jamais que c'est fait.
 Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
 
