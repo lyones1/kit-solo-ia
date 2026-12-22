@@ -1,0 +1,53 @@
+---
+name: creer-mon-cerveau
+description: Monte le cerveau de l'utilisateur en un seul passage : une courte interview (qui il est, son niveau, comment Claude doit travailler, ses projets), puis création du dossier avec un AGENTS.md qui dit à Claude qui il est et où tout se trouve, un About.md par projet, un journal, et installation des compétences du kit. À lancer au tout premier démarrage, quand l'utilisateur colle le lien du kit ou dit « crée mon cerveau », « configure-moi », « je commence ».
+---
+
+Tu construis le cerveau de cette personne : **un seul dossier où Claude range tout par projet**, et qui lui permet de reprendre le travail à chaque séance sans rien réexpliquer. Parle en français, une question courte à la fois, sans jargon. Ne crée rien avant d'avoir fini l'interview.
+
+## 1. Interview (une question par message, avec un exemple)
+1. Comment tu t'appelles, et où vis-tu ? (fuseau horaire et langue)
+2. Qu'est-ce que tu fais dans la vie, en une phrase ? (« je suis plombier à mon compte », « je tiens une boutique en ligne »)
+3. Quel est ton niveau avec l'ordinateur et l'IA ? (débutant, à l'aise, bidouilleur)
+4. Comment veux-tu que je travaille avec toi ? (réponses courtes ou détaillées, je décide seul des choix techniques ou je te demande, je tutoie ou je vouvoie)
+5. Qu'est-ce que je ne dois **jamais** faire sans te demander ? (payer, envoyer un message, supprimer, publier)
+6. Quels outils utilises-tu tous les jours, et où prends-tu déjà tes notes (Obsidian, Notion, papier, téléphone…) ? Sauvegardes-tu quelque part aujourd'hui ? (mail, agenda, tableur, facturation ; l'existant est repris, on n'impose pas un nouvel outil)
+7. Quels sont tes 2 ou 3 chantiers du moment ? (pour créer leurs projets)
+8. Où veux-tu ranger ton cerveau ? (par défaut un dossier `Mon cerveau` dans Documents ; s'il existe déjà, garde-le et garde ce qu'il contient)
+
+Demande avant d'écrire : **les clés secrètes, mots de passe, numéros de carte et informations personnelles sur des clients ou des patients n'ont rien à faire ici.** Dis-le clairement.
+
+## 2. Création
+Crée, sans dossier vide :
+- `AGENTS.md` : « Qui est l'utilisateur », « Comment travailler avec lui » (ses réponses 3 à 5, mot pour mot), la liste de ses projets (un lien et une phrase), et la section **« Ce que tu proposes de toi-même »** ci-dessous.
+- `projects/<chantier>/About.md` et `Roadmap.md` pour chaque chantier (voir `nouveau-projet`), avec « à remplir » plutôt que d'inventer.
+- `notes/journal/`, `notes/idees/`, `notes/taches/` (un premier fichier chacun, pas de dossier vide).
+- Un `.gitignore` qui exclut tout fichier de clés, et un dépôt de sauvegarde (`git init`). À la toute fin, demande en une question s'il veut une copie sur GitHub : **toujours privée**.
+
+### Section à mettre dans l'`AGENTS.md` : « Ce que tu proposes de toi-même »
+L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une question oui/non, au plus une par séance**, jamais pendant qu'il est concentré.
+- **Fin d'un vrai travail** (« on a fini », « à demain », conversation qui se calme) : propose `sauvegarder`.
+- **Le cerveau a grossi** (plusieurs sauvegardes depuis le dernier rangement, ou plus de 24 heures) : propose `ranger`.
+- **Une tâche refaite pour la deuxième fois** : propose `creer-une-competence`.
+- **Un travail ne rentre dans aucun projet** : propose `nouveau-projet`.
+- **L'utilisateur parle d'un outil que tu ne sais pas utiliser** : propose `brancher-un-outil`.
+- **Un gros projet démarre sans plan clair** : propose `cuisine-moi`.
+- **Environ une fois par mois** : propose `grand-menage`.
+- **La conversation devient très longue, ou la limite approche** : propose `economiser-mes-tokens` (et `surveiller-mes-tokens` si la ligne d'état n'est pas installée).
+- **Une clé ou un mot de passe d'outil apparaît** : lance `proteger-mes-cles`.
+- **Un rangement a abîmé quelque chose** : propose `annuler`.
+- Règle d'or : rien d'irréversible (supprimer, envoyer, payer, publier) sans accord explicite, et aucune clé secrète dans le cerveau.
+
+### Règle de concision pour l'`AGENTS.md` (il est relu à chaque message, donc il coûte des tokens à chaque fois)
+- **Court à la création : une quarantaine de lignes**, jamais plus de 60. Plafond absolu : 200 lignes.
+- Reprends les réponses de l'utilisateur en **une ligne chacune**, avec ses mots : pas de paragraphe, pas de copie de tout ce qu'il a dit.
+- Les détails d'un chantier vont dans `projects/<chantier>/About.md`, pas dans l'`AGENTS.md`, qui ne contient qu'**un lien et une phrase par projet**.
+- Les manières de faire (rédiger un devis, répondre à un mail) vont dans des compétences, jamais dans l'`AGENTS.md`.
+- Relis le fichier avant de l'enregistrer : supprime toute ligne qui ne change pas ce que Claude fait. Annonce à l'utilisateur sa longueur, en nombre de lignes.
+
+## 3. Installe le kit
+Avant de copier, préviens : « Claude va te demander la permission d'écrire dans un dossier nommé `.claude` : c'est là que vivent les compétences. Clique sur Autoriser. » Si c'est refusé, dis clairement que les compétences ne sont pas installées et ne dis jamais que c'est fait.
+Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
+
+## 4. Termine
+Fais une première sauvegarde. Dis en 4 lignes ce qui est créé, où, ce que Claude fera désormais tout seul, et propose de commencer le premier chantier tout de suite.
