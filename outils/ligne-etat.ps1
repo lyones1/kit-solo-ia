@@ -16,7 +16,7 @@ if ($cw -and $cw.context_window_size) {
   $used = [double]($cw.total_input_tokens)
   $max = [double]$cw.context_window_size
   $pct = if ($max -gt 0) { 100 * $used / $max } else { 0 }
-  $c = if ($pct -ge 80) { $rouge } elseif ($pct -ge 50) { $orange } else { $vert }
+  $c = if ([math]::Round($pct) -ge 80) { $rouge } elseif ([math]::Round($pct) -ge 45) { $orange } else { $vert }
   $parts += ("Conv {0}{1}k/{2}k{3}" -f $c, [math]::Round($used / 1000), [math]::Round($max / 1000), $fin)
 }
 
@@ -25,15 +25,13 @@ if ($d.cost -and $null -ne $d.cost.total_cost_usd) {
   $parts += ('{0:N1} $' -f [double]$d.cost.total_cost_usd)
 }
 
-# Jauges : couleur selon le rythme (part utilisée comparée au temps écoulé)
+# Jauges : vert sous 45 %, jaune de 45 à 79 %, rouge à partir de 80 %
 function Jauge($nom, $w, $dureeS) {
   if (-not $w -or $null -eq $w.used_percentage) { return $null }
   $u = [double]$w.used_percentage
   $reste = [double]$w.resets_at - [double][DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
   if ($reste -lt 0) { $reste = 0 }
-  $ecoule = 100 * ($dureeS - $reste) / $dureeS
-  $ecart = $u - $ecoule
-  $c = if ($ecart -le 0) { $vert } elseif ($ecart -le 15) { $orange } else { $rouge }
+  $c = if ([math]::Round($u) -ge 80) { $rouge } elseif ([math]::Round($u) -ge 45) { $orange } else { $vert }
   $h = $reste / 3600
   $t = if ($h -ge 24) { '{0:N0}j' -f ($h / 24) } elseif ($h -ge 1) { '{0:N0}h' -f $h } else { '{0:N0}min' -f ($reste / 60) }
   return ("{0} {1}{2:N0} %{3} {4}{5}{3}" -f $nom, $c, $u, $fin, $gris, $t)

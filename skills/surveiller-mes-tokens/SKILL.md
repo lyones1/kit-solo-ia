@@ -20,10 +20,10 @@ La ligne est un petit script du kit : `outils/ligne-etat.ps1` sur Windows, `outi
 4. Dis que la ligne apparaît dès la prochaine réponse ou la prochaine séance.
 
 ## 2. Lire la ligne
-- **Conv 222k/1000k** : la taille de la conversation en cours sur le maximum. Plus elle grossit, plus chaque message coûte cher, car Claude relit tout à chaque fois. Orange à 50 %, rouge à 80 %.
+- **Conv 222k/1000k** : la taille de la conversation en cours sur le maximum. Plus elle grossit, plus chaque message coûte cher, car Claude relit tout à chaque fois. Jaune à partir de 45 %, rouge à partir de 80 %.
 - **Le montant en $** : coût estimé de la conversation (au prix de l'API, utile pour comparer, pas une facture sur un abonnement).
 - **5h 17 % 4h** : part de ta limite des 5 heures déjà utilisée, et temps avant sa remise à zéro. **Semaine** : la même chose sur 7 jours.
-- **Couleur des jauges** : vert si tu consommes moins vite que le temps qui passe, orange si un peu plus vite, rouge si nettement plus vite. Les jauges n'apparaissent que sur les abonnements Pro, Max ou Ultra, et seulement après la première réponse.
+- **Couleur des jauges** : vert de 0 à 44 %, jaune de 45 à 79 %, rouge à partir de 80 %. Les jauges n'apparaissent que sur les abonnements Pro, Max ou Ultra, et seulement après la première réponse.
 
 ## 3. Quand l'utilisateur va trop vite
 Explique en deux phrases ce qui se passe (« ta conversation est très longue, donc chaque message relit tout »), puis **propose 2 ou 3 actions sous forme de boutons** (pose la question avec des choix cliquables quand l'outil de questions est disponible) :

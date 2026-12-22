@@ -48,7 +48,7 @@ export const register: Register = on => {
     if (e.props.hasSurvey || c === null || c.lignes.length === 0) return next(e)
     const deplie = await read($, ouvert)
     const { Box, Button, Text } = $.ui.resolve(e)
-    const couleur = (p: number) => (p < 60 ? 'success' : p < 85 ? 'warning' : 'error')
+    const couleur = (p: number) => (Math.round(p) < 45 ? 'success' : Math.round(p) < 80 ? 'warning' : 'error')
     const barre = (p: number) => {
       const n = Math.max(0, Math.min(10, Math.round(p / 10)))
       return '■'.repeat(n) + '□'.repeat(10 - n)
