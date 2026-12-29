@@ -48,12 +48,12 @@ if ($rl) {
   if ($js) { $parts += $js }
 }
 
-# Coût estimé de la conversation, en dollars et en euros
+# Coût estimé de la conversation, en euros (Claude le donne en dollars, on le convertit)
 # Taux fixe (Banque centrale européenne, 28/12/2026) : 1 euro = 1,0677 dollar. À changer ici si besoin.
 $dollarsParEuro = 1.0677
 if ($d.cost -and $null -ne $d.cost.total_cost_usd) {
   $usd = [double]$d.cost.total_cost_usd
-  $parts += ('{0:N1} $ (environ {1:N1} €)' -f $usd, ($usd / $dollarsParEuro))
+  $parts += ('Coût estimé : environ {0:N2} €' -f ($usd / $dollarsParEuro))
 }
 
 # Alerte : au-delà de 200 000 tokens, il est temps de passer le relais (en premier, pour rester visible sur un petit écran)
