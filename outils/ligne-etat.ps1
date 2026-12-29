@@ -6,14 +6,17 @@ $raw = [Console]::In.ReadToEnd()
 try { $d = $raw | ConvertFrom-Json } catch { exit 0 }
 
 $e = [char]27
-$vert = "$e[32m"; $orange = "$e[33m"; $rouge = "$e[31m"; $gris = "$e[90m"; $fin = "$e[0m"
+$vert = "$e[38;2;63;191;110m"; $orange = "$e[38;2;255;210;63m"; $rouge = "$e[38;2;255;92;92m"; $gris = "$e[90m"; $fin = "$e[0m"
 $sep = " $gris|$fin "
 $parts = @()
 
-# Dix petits carrés : pleins pour la part utilisée, vides pour le reste
+# Une vraie barre pleine : la part utilisée en couleur, le reste en bleu nuit
+$fond = "$e[38;2;58;68;110m"
 function Barre($p, $couleur) {
-  $n = [int][math]::Max(0, [math]::Min(10, [math]::Round($p / 10)))
-  return ("{0}{1}{2}{3}{4}" -f $couleur, ('■' * $n), $gris, ('□' * (10 - $n)), $fin)
+  $l = 12
+  $n = [int][math]::Max(0, [math]::Min($l, [math]::Round($p * $l / 100)))
+  if ($p -gt 0 -and $n -eq 0) { $n = 1 }
+  return ("{0}{1}{2}{3}{4}" -f $couleur, ('━' * $n), $fond, ('━' * ($l - $n)), $fin)
 }
 
 # Conversation : comptée sur le repère du cours (200 000 tokens), pas sur le maximum de Claude
