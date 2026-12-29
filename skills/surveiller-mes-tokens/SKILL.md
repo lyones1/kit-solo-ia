@@ -19,9 +19,9 @@ La ligne est un petit script du kit, `outils/ligne-etat.ps1`, pour Windows. Sur 
 4. Dis que la ligne apparaît dès la prochaine réponse ou la prochaine séance.
 
 ## 2. Lire la ligne
-- **Conv 222k/1000k** : la taille de la conversation en cours sur le maximum. Plus elle grossit, plus chaque message coûte cher, car Claude relit tout à chaque fois. Jaune à partir de 45 %, rouge à partir de 80 %.
+- **Conversation 142k / 200k** : la taille de la conversation en cours, comptée sur le repère du cours (200 000 tokens), pas sur le maximum de Claude. Plus elle grossit, plus chaque message coûte cher, car Claude relit tout à chaque fois. Jaune à partir de 160k, rouge à partir de 200k, avec le message « Plus de 200k : dis « passation » ».
 - **Le montant en $** : coût estimé de la conversation (au prix de l'API, utile pour comparer, pas une facture sur un abonnement).
-- **5h 17 % 4h** : part de ta limite des 5 heures déjà utilisée, et temps avant sa remise à zéro. **Semaine** : la même chose sur 7 jours.
+- **5 heures 17 % 4h** : part de ta limite des 5 heures déjà utilisée, et temps avant sa remise à zéro. **Semaine** : la même chose sur 7 jours.
 - **Couleur des jauges** : vert de 0 à 44 %, jaune de 45 à 79 %, rouge à partir de 80 %. Les jauges n'apparaissent que sur les abonnements Pro, Max ou Ultra, et seulement après la première réponse.
 
 ## 3. Quand l'utilisateur va trop vite
