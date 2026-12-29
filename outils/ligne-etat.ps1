@@ -1,4 +1,4 @@
-# Ligne d'état « consommation » pour Claude Code (Windows, PowerShell).
+﻿# Ligne d'état « consommation » pour Claude Code (Windows, PowerShell).
 # Lit le JSON que Claude Code envoie, affiche : conversation, coût, jauge 5 h, jauge semaine.
 # Tout reste sur l'ordinateur : aucune connexion à Internet.
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
@@ -42,6 +42,11 @@ if ($rl) {
   $js = Jauge "Semaine" $rl.seven_day (7 * 86400)
   if ($j5) { $parts += $j5 }
   if ($js) { $parts += $js }
+}
+
+# Alerte : au-delà de 200 000 tokens, il est temps de passer le relais
+if ($cw -and [double]($cw.total_input_tokens) -ge 200000) {
+  $parts += ("{0}Plus de 200k : dis « passation »{1}" -f $rouge, $fin)
 }
 
 if ($parts.Count -gt 0) { [Console]::Out.Write(($parts -join $sep)) }

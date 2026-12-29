@@ -39,7 +39,8 @@ Crée, sans dossier vide :
 
 ### Section à mettre dans l'`AGENTS.md` : « Ce que tu proposes de toi-même »
 L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une question oui/non, au plus une par séance**, jamais pendant qu'il est concentré.
-- **Fin d'un vrai travail** (« on a fini », « à demain », conversation qui se calme) : propose `sauvegarder`.
+- **« Fin de session »** : lance `sauvegarder` tout de suite. Autre fin d'un vrai travail (« on a fini », « à demain ») : propose-le.
+- **Début de séance** : lis seulement les 2 ou 3 dernières notes de `notes/journal/` et rappelle en trois lignes, avec leur date, ce qui a été fait et ce qui reste. N'ouvre les notes plus anciennes (les archives) que si la demande en a besoin.
 - **Le cerveau a grossi** (plusieurs sauvegardes depuis le dernier rangement, ou plus de 24 heures) : propose `ranger`.
 - **Une tâche refaite pour la deuxième fois** : propose `creer-une-competence`.
 - **Un travail ne rentre dans aucun projet** : propose `nouveau-projet`.
@@ -64,7 +65,7 @@ La mémoire est dans `AGENTS.md` ; `CLAUDE.md` contient seulement `@AGENTS.md`.
 Si `formation.md` existe, copie-le dans `<cerveau>/formation.md` et ajoute dans `AGENTS.md` : « Ce qu'il a appris dans la formation : `formation.md`, à lire quand il pose une question ou bloque. »
 Copie aussi le dossier `outils/` du kit dans `<cerveau>/outils/`.
 Avant de copier, préviens : « Claude va te demander la permission d'écrire dans un dossier nommé `.claude` : c'est là que vivent les compétences. Clique sur Autoriser. » Si c'est refusé, dis clairement que les compétences ne sont pas installées et ne dis jamais que c'est fait.
-Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
+Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens`, `passation` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
 
 ## 4. Termine
 Fais une première sauvegarde. Dis en 4 lignes ce qui est créé, où, ce que Claude fera désormais tout seul, et propose de commencer le premier chantier tout de suite.
