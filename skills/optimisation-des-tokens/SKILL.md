@@ -14,23 +14,43 @@ Tu fais le travail, tu ne donnes pas de cours. Chaque demande finit par un résu
 - « Passation », « repartir à neuf », conversation très longue : partie 3.
 
 ## 1. Installer la fenêtre
-Le dossier de Claude est `$CLAUDE_CONFIG_DIR` s'il existe, sinon `~/.claude`. La fenêtre vit dans `<dossier de Claude>/mods/fenetre-tokens`.
+Elle doit s'afficher dans **chaque conversation, ancienne ou nouvelle, de tous les projets**. Le dossier de Claude est `$CLAUDE_CONFIG_DIR` s'il existe, sinon `~/.claude` : c'est le dossier général. La fenêtre vit dans `<dossier de Claude>/mods/fenetre-tokens`, jamais dans `dev-mods` ni dans les réglages d'un projet, même si une autre compétence le propose : elle ne s'afficherait que dans une conversation ou un projet.
 
-**Déjà installée** (le dossier existe et les réglages le chargent, ou un autre mod affiche déjà la consommation) : dis-le et arrête-toi, n'en ajoute pas une deuxième. Si l'élève ne la voit pas, relance les contrôles de l'étape 3 et répare.
+L'élève n'ouvre, ne cherche et ne modifie aucun fichier : tu fais tout. S'il reste un geste pour lui, suis « Guider l'élève ».
 
-**Pas installée :** demande une seule fois « J'installe la fenêtre qui montre ta consommation en direct ? Je crée un petit module sur ton ordinateur et j'ajoute une ligne aux réglages de Claude. Rien n'est envoyé sur Internet. » Si l'élève a déjà demandé l'installation ou déjà dit oui, ne redemande pas. Puis fais tout :
-1. Charge la compétence `plugin-authoring`, fournie avec Claude Code. Si elle n'existe pas, fais mettre Claude Code à jour et arrête-toi là.
+**Choisis le cas :**
+- **Déjà installée, avec le rythme :** dis-le et arrête-toi. Si un autre mod affiche déjà la consommation, n'en ajoute pas un deuxième.
+- **Déjà installée, sans le rythme ou avec un ancien repère :** mets-la à jour au même endroit, puis étapes 3 à 5.
+- **Invisible, ou visible dans une seule conversation ou un seul projet :** répare sans poser de question. Cherche `fenetre-tokens` dans `<dossier de Claude>/mods`, `<dossier de Claude>/dev-mods` et le `.claude` du projet. Déplace-la au bon endroit, refais les étapes 3 à 5 et retire son chemin des réglages du projet.
+- **Pas installée :** demande une seule fois « J'installe la fenêtre qui montre ta consommation en direct ? Je crée un petit module sur ton ordinateur et j'ajoute une ligne aux réglages de Claude. Rien n'est envoyé sur Internet. » S'il a déjà demandé l'installation ou dit oui, ne redemande pas.
+
+**Puis fais tout, dans l'ordre :**
+1. Charge la compétence `plugin-authoring`, fournie avec Claude Code. Si elle n'existe pas, Claude est trop ancien : guide la mise à jour et arrête-toi là.
 2. Crée le mod `fenetre-tokens`, affiché au-dessus de la zone de message, dans l'application (onglet Code) et le terminal :
-   - Trois jauges côte à côte. **Conversation** : tokens sur un repère de 200 000 (« 140k / 200k »). **5 heures** et **Semaine** : pourcentage utilisé et temps restant (« repart dans 3 h 48 », « repart dans 4 j 21 h »).
-   - Barres vertes sous 45 %, jaunes de 45 à 79 %, rouges à partir de 80 %. Conversation : verte sous 160k, jaune ensuite, rouge à partir de 200k avec « Plus de 200k : dis passation ».
-   - En dessous : « Coût estimé : environ 1,29 € » (1 euro = 1,0677 dollar) et un bouton « Réduire » ou « Agrandir ». Réduite, la fenêtre garde les trois chiffres et l'alerte.
+   - **Trois jauges côte à côte.** Conversation : tokens sur le repère (« 140k / 400k »). 5 heures et Semaine : pourcentage utilisé et temps restant (« repart dans 3 h 48 », « repart dans 4 j 21 h »).
+   - **Repère de la conversation :** 400 000 tokens, ou la taille maximale du modèle si elle est plus petite. Barre verte sous la moitié du repère, jaune ensuite avec « Change de sujet ? Dis passation », rouge au repère avec « Conversation trop longue : dis passation ».
+   - **Rythme, sous les jauges 5 heures et Semaine :** temps écoulé en % moins consommation en %. Temps écoulé = (durée − temps restant) ÷ durée, avec une durée de 5 heures ou de 7 jours.
+     - Négatif, en rouge : « Rythme −38 % : limite dans environ 44 min ». Temps avant la limite = temps écoulé × (100 − consommé) ÷ consommé.
+     - Zéro ou positif, en vert : « Rythme +12 % : tu tiens jusqu'au bout ».
+     - Moins de 5 % du temps écoulé : « Rythme : calcul en cours ». Limite atteinte (100 %) : « Limite atteinte ».
+     - Exemple à tester : 62 % consommés, repart dans 3 h 48, donc 24 % du temps écoulé, −38 %, limite dans environ 44 min.
+   - Barres 5 heures et Semaine : vertes sous 45 %, jaunes de 45 à 79 %, rouges à partir de 80 %.
+   - En dessous : « Coût estimé : environ 1,29 € » (1 euro = 1,0677 dollar) et un bouton « Réduire » ou « Agrandir ». Réduite, la fenêtre garde les trois chiffres, les deux rythmes et l'alerte.
    - Uniquement les vrais chiffres de Claude Code, remis à jour à chaque mesure et toutes les 30 secondes. Un chiffre absent s'écrit « pas encore disponible ». Aucun accès à Internet, aux fichiers ou aux messages.
-   - Un test : données complètes, données absentes, plus de 200k, bouton, application et terminal.
+   - Un test : données complètes, données absentes, rythme négatif, positif et trop tôt, limite atteinte, conversation au-dessus du repère, modèle plus petit, bouton, application et terminal.
 3. Lance `claude plugin validate` et `claude plugin test` sur le dossier (si `claude` est introuvable, utilise le programme indiqué par `CLAUDE_CODE_EXECPATH`). Corrige jusqu'à ce que tout passe.
-4. Copie `settings.json` en `settings.json.avant-fenetre`, puis ajoute le chemin complet du mod à `env.CLAUDE_CODE_PLUGIN_DIRS`, avec des `/`. S'il y a déjà un chemin, garde-le et sépare-les par `;` sur Windows, `:` sur Mac et Linux. Ne change rien d'autre et vérifie que le fichier reste valide.
-5. Dis à l'élève de quitter et rouvrir Claude, d'ouvrir une nouvelle conversation dans l'onglet Code et d'envoyer un message. Les limites 5 heures et semaine demandent un abonnement et arrivent après la première réponse.
+4. Dans `<dossier de Claude>/settings.json`, le fichier général, jamais celui d'un projet : copie-le en `settings.json.avant-fenetre`, puis ajoute le chemin complet du mod à `env.CLAUDE_CODE_PLUGIN_DIRS`, avec des `/`. S'il y a déjà un chemin, garde-le et sépare-les par `;` sur Windows, `:` sur Mac et Linux. S'il n'y a pas de fichier, crée-le. Ne change rien d'autre.
+5. **Contrôle avant de conclure :** le fichier de réglages est valide, le chemin existe, et aucun réglage de projet ne contient un autre `CLAUDE_CODE_PLUGIN_DIRS`, qui masquerait celui-ci. Puis fais redémarrer Claude.
 
 Ne dis jamais que la fenêtre est installée si une étape a échoué : dis laquelle.
+
+### Guider l'élève
+Donne **un seul geste à la fois**, avec l'endroit exact où cliquer et ce qu'il doit voir ensuite. Attends sa réponse avant le suivant. Jamais de chemin de fichier à ouvrir ni de code à copier.
+- **Une autorisation s'affiche :** « Clique sur Autoriser : c'est moi qui range la fenêtre dans le dossier de Claude. »
+- **Redémarrer (toujours nécessaire, fermer la fenêtre ne suffit pas) :** Windows, clic droit sur l'icône Claude près de l'horloge (au besoin derrière la petite flèche ^), puis Quitter. Mac, Cmd + Q. Il rouvre ensuite Claude.
+- **Vérifier :** « Ouvre l'onglet Code, envoie "bonjour" dans une conversation. Tu vois les trois barres au-dessus de la zone de message ? » Les limites 5 heures et Semaine demandent un abonnement et arrivent après la première réponse. L'onglet de discussion simple ne peut pas afficher la fenêtre.
+- **Claude trop ancien :** fais-lui installer la dernière version depuis claude.ai/download, puis redire « installe la fenêtre ».
+- **Toujours rien :** demande une capture d'écran et reprends le cas « Invisible » toi-même.
 
 ## 2. Alléger
 1. **Tout de suite** : réponds court, ouvre seulement les fichiers utiles, sans sacrifier une vérification.
