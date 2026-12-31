@@ -47,7 +47,7 @@ L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une qu
 - **L'utilisateur parle d'un outil que tu ne sais pas utiliser** : propose `brancher-un-outil`.
 - **Un gros projet démarre sans plan clair** : propose `cuisine-moi`.
 - **Environ une fois par mois** : propose `grand-menage`.
-- **La conversation devient très longue, ou la limite approche** : propose `economiser-mes-tokens` (et `surveiller-mes-tokens` si la ligne d'état n'est pas installée).
+- **La conversation devient très longue, ou la limite approche** : propose `optimisation-des-tokens`.
 - **Montrer les compétences (obligatoire, même pour une simple lecture)** : quand une demande correspond à une compétence, ouvre-la avant de répondre, même si tu pourrais répondre sans elle. Le tout premier texte de ta réponse est `🧩 Compétence « nom » : ce qu'elle lui apporte`, le dernier est `✅ Fait pour toi : …`.
 - **Une clé ou un mot de passe d'outil apparaît** : lance `proteger-mes-cles`.
 - **Un rangement a abîmé quelque chose** : propose `annuler`.
@@ -63,9 +63,8 @@ L'utilisateur ne tape jamais de commande : c'est à toi de proposer, en **une qu
 ## 3. Installe le kit
 La mémoire est dans `AGENTS.md` ; `CLAUDE.md` contient seulement `@AGENTS.md`.
 Si `formation.md` existe, copie-le dans `<cerveau>/formation.md` et ajoute dans `AGENTS.md` : « Ce qu'il a appris dans la formation : `formation.md`, à lire quand il pose une question ou bloque. »
-Copie aussi le dossier `outils/` du kit dans `<cerveau>/outils/`.
 Avant de copier, préviens : « Claude va te demander la permission d'écrire dans un dossier nommé `.claude` : c'est là que vivent les compétences. Clique sur Autoriser. » Si c'est refusé, dis clairement que les compétences ne sont pas installées et ne dis jamais que c'est fait.
-Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `economiser-mes-tokens`, `surveiller-mes-tokens`, `passation` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
+Installe les compétences `sauvegarder`, `ranger`, `annuler`, `mes-projets`, `nouveau-projet`, `grand-menage` dans le dossier `.claude/skills/` du cerveau (c'est là que Claude les trouve), et `brancher-un-outil`, `creer-une-competence`, `proteger-mes-cles`, `cuisine-moi`, `optimisation-des-tokens` pour tous les dossiers (`~/.claude/skills/`). Vérifie que Claude les voit. Sur Windows comme sur Mac, dis ce que tu as fait en une ligne par compétence.
 
 ## 4. Termine
 Fais une première sauvegarde. Dis en 4 lignes ce qui est créé, où, ce que Claude fera désormais tout seul, et propose de commencer le premier chantier tout de suite.
