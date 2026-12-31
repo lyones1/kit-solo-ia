@@ -14,7 +14,9 @@ Tu fais le travail, tu ne donnes pas de cours. Chaque demande finit par un résu
 - « Passation », « repartir à neuf », conversation très longue : partie 3.
 
 ## 1. Installer la fenêtre
-Elle doit s'afficher dans **chaque conversation, ancienne ou nouvelle, de tous les projets**. Le dossier de Claude est `$CLAUDE_CONFIG_DIR` s'il existe, sinon `~/.claude` : c'est le dossier général. La fenêtre vit dans `<dossier de Claude>/mods/fenetre-tokens`, jamais dans `dev-mods` ni dans les réglages d'un projet, même si une autre compétence le propose : elle ne s'afficherait que dans une conversation ou un projet.
+**D'abord, vérifie où tu tournes, avant toute question.** Si la variable `CLAUDE_CODE_REMOTE` vaut `true`, si tu es dans un fil de projet de Claude ou si `plugin-authoring` dit que les mods ne marchent pas ici, tu n'es pas sur l'ordinateur de l'élève : va directement à « Dans le nuage ou un fil de projet ». Sinon, continue.
+
+Elle doit s'afficher dans **chaque conversation de l'onglet Code qui tourne sur l'ordinateur (réglage « Local »), ancienne ou nouvelle, dans tous les dossiers**. Le dossier de Claude est `$CLAUDE_CONFIG_DIR` s'il existe, sinon `~/.claude` : c'est le dossier général. La fenêtre vit dans `<dossier de Claude>/mods/fenetre-tokens`, jamais dans `dev-mods` ni dans les réglages d'un projet, même si une autre compétence le propose : elle ne s'afficherait que dans une conversation ou un projet.
 
 L'élève n'ouvre, ne cherche et ne modifie aucun fichier : tu fais tout. S'il reste un geste pour lui, suis « Guider l'élève ».
 
@@ -44,11 +46,22 @@ L'élève n'ouvre, ne cherche et ne modifie aucun fichier : tu fais tout. S'il r
 
 Ne dis jamais que la fenêtre est installée si une étape a échoué : dis laquelle.
 
+### Dans le nuage ou un fil de projet
+La fenêtre ne peut ni s'installer ni s'afficher ici, même une fois installée sur l'ordinateur. N'écris aucun fichier, ne demande pas « J'installe ? », ne demande aucun accès à l'ordinateur ni à un dossier. Dis-le en une phrase, puis donne ce seul geste :
+
+« Dans l'application Claude sur ton ordinateur, ouvre l'onglet Code et commence une nouvelle conversation. Sous la zone de message, choisis **Local**, puis un dossier de projet ordinaire, par exemple un nouveau dossier « Mon cerveau » dans Documents. Pas ton dossier personnel, ni le disque C:, ni le dossier .claude : Claude peut les refuser. Colle ensuite ce message : »
+
+```text
+Installe la compétence optimisation-des-tokens de https://github.com/lyones1/kit-solo-ia pour tous mes dossiers, puis installe la fenêtre de consommation. Je suis d'accord.
+```
+
+Précise que, dans les fils de projet, ses limites restent visibles dans Paramètres, puis Utilisation. Les parties 2 et 3 marchent ici : propose-les seulement s'il les a demandées. Dernière ligne dans ce cas : `➡️ À faire sur ton ordinateur : …`, jamais « Fait pour toi ».
+
 ### Guider l'élève
 Donne **un seul geste à la fois**, avec l'endroit exact où cliquer et ce qu'il doit voir ensuite. Attends sa réponse avant le suivant. Jamais de chemin de fichier à ouvrir ni de code à copier.
 - **Une autorisation s'affiche :** « Clique sur Autoriser : c'est moi qui range la fenêtre dans le dossier de Claude. »
 - **Redémarrer (toujours nécessaire, fermer la fenêtre ne suffit pas) :** Windows, clic droit sur l'icône Claude près de l'horloge (au besoin derrière la petite flèche ^), puis Quitter. Mac, Cmd + Q. Il rouvre ensuite Claude.
-- **Vérifier :** « Ouvre l'onglet Code, envoie "bonjour" dans une conversation. Tu vois les trois barres au-dessus de la zone de message ? » Les limites 5 heures et Semaine demandent un abonnement et arrivent après la première réponse. L'onglet de discussion simple ne peut pas afficher la fenêtre.
+- **Vérifier :** « Ouvre l'onglet Code, envoie "bonjour" dans une conversation. Tu vois les trois barres au-dessus de la zone de message ? » Les limites 5 heures et Semaine demandent un abonnement et arrivent après la première réponse. L'onglet de discussion simple, les conversations dans le nuage et les fils de projet ne peuvent pas l'afficher : ce n'est pas une panne, ne répare rien.
 - **Claude trop ancien :** fais-lui installer la dernière version depuis claude.ai/download, puis redire « installe la fenêtre ».
 - **Toujours rien :** demande une capture d'écran et reprends le cas « Invisible » toi-même.
 
