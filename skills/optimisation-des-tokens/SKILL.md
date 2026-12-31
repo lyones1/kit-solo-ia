@@ -34,15 +34,15 @@ La fenêtre est **déjà faite** : elle est livrée dans le dossier de cette com
 4. **Termine par ce seul geste :** « C'est installé. Ouvre une nouvelle conversation dans l'onglet Code, avec le réglage **Local**, et envoie "bonjour" : la fenêtre s'affiche au-dessus de la zone de message. »
 
 ### Pas sur l'ordinateur
-La fenêtre s'installe sur l'ordinateur et ne s'affiche pas dans les fils de projet. N'écris aucun fichier et ne demande aucun accès à un dossier. Dis-le en une phrase, puis donne ce seul geste :
+D'ici, tu ne peux pas l'installer : elle va sur l'ordinateur, et son affichage dans les fils de projet n'est pas garanti. N'écris aucun fichier et ne demande aucun accès à un dossier. Dis-le en une phrase, puis donne ce seul geste :
 
-« Dans l'application Claude sur ton ordinateur, ouvre l'onglet Code et commence une nouvelle conversation. Choisis **Local**, puis un dossier de projet (pas ton dossier personnel ni le disque C:). Colle ce message : »
+« Dans l'application Claude sur ton ordinateur, ouvre l'onglet Code et commence une nouvelle conversation. Choisis **Local**, puis un dossier de projet. Si tu n'en as pas, crée un dossier « Mon cerveau » dans Documents (pas ton dossier personnel ni le disque C:). Colle ce message là-bas : »
 
 ```text
 Installe la fenêtre de consommation de https://github.com/lyones1/kit-solo-ia
 ```
 
-Dernière ligne dans ce cas : `➡️ À faire sur ton ordinateur : …`, jamais « Fait pour toi ».
+Arrête-toi là, sans la ligne « Fait pour toi ».
 
 ### Si l'élève ne la voit pas
 Un seul geste à la fois, dans cet ordre, en attendant sa réponse :

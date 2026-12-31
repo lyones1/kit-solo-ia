@@ -19,9 +19,9 @@ Elle montre en direct la conversation, les 5 heures et la semaine, avec ton ryth
 
 3. Autorise si Claude le demande, puis ouvre une nouvelle conversation : la fenêtre est là, dans toutes tes conversations Local.
 
-Il faut une version récente de Claude et un abonnement. Elle ne s'affiche pas dans les fils de projet.
+Il faut une version récente de Claude et un abonnement. L'installer sur ton ordinateur ne l'ajoute pas à tes fils de projet.
 
-**Pour Claude :** la fenêtre est déjà faite, ne la fabrique pas. Lis https://raw.githubusercontent.com/lyones1/kit-solo-ia/main/skills/optimisation-des-tokens/SKILL.md et suis sa partie 1. Si `surveiller-mes-tokens`, `economiser-mes-tokens` ou `passation` sont installées, propose de les supprimer : elle les remplace.
+**Pour Claude :** si tu tournes dans le nuage ou un fil de projet, n'installe rien ici et donne à l'élève les étapes 1 à 3 ci-dessus. Sinon, la fenêtre est déjà faite, ne la fabrique pas. Lis https://raw.githubusercontent.com/lyones1/kit-solo-ia/main/skills/optimisation-des-tokens/SKILL.md et suis sa partie 1. Si `surveiller-mes-tokens`, `economiser-mes-tokens` ou `passation` sont installées, propose de les supprimer : elle les remplace.
 
 ## Contenu
 creer-mon-cerveau, sauvegarder, ranger, annuler, mes-projets, nouveau-projet, grand-menage, brancher-un-outil, creer-une-competence, proteger-mes-cles, cuisine-moi, optimisation-des-tokens.

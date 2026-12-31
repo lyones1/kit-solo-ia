@@ -1,0 +1,13 @@
+{
+  "name": "kit-solo-ia",
+  "owner": { "name": "Solo'IA" },
+  "description": "Les outils du kit Solo'IA pour Claude Code.",
+  "plugins": [
+    {
+      "name": "fenetre-tokens",
+      "source": "./skills/optimisation-des-tokens",
+      "description": "Montre en direct la conversation, les 5 heures et la semaine, avec le rythme et le temps avant remise à zéro.",
+      "license": "MIT"
+    }
+  ]
+}
