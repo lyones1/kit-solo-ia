@@ -1,56 +1,49 @@
 ---
 name: optimisation-des-tokens
-description: Surveille la consommation de tokens, aide à en dépenser moins et écrit la fiche de passation pour repartir dans une conversation neuve sans rien perdre. À lancer tout seul quand l'élève dit « surveille mes tokens », « combien j'ai consommé », « pourquoi ça coûte autant », « économise mes tokens », « ça consomme trop », « c'est lent », « j'atteins ma limite », « je n'ai plus de messages », « passation », « fais le document de passation », « repartir à neuf », quand la conversation devient très longue, ou avant un gros travail. Sans demande de sa part, le proposer en une question oui/non, une seule fois par séance.
+description: Installe dans Claude Code une fenêtre toujours visible qui montre la consommation en direct (conversation, 5 heures, semaine, temps avant remise à zéro), allège ce qui consomme trop et écrit la fiche de passation pour repartir à neuf. À lancer quand l'élève dit « surveille mes tokens », « installe la fenêtre », « combien j'ai consommé », « économise mes tokens », « ça consomme trop », « j'atteins ma limite », « passation », « repartir à neuf », juste après l'installation de cette compétence, ou quand la conversation devient très longue.
 ---
 
 ## Toujours annoncer
-L'utilisateur doit voir ce que tu fais pour lui.
-- **Obligatoire, même pour une simple lecture ou quand il n'y a rien à faire.** Le tout premier texte de ta réponse, avant toute action et avant toute phrase, est exactement : `🧩 Compétence « optimisation-des-tokens » : tu vas plus loin avec le même abonnement, sans rien perdre.`
-- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé, en une phrase (ou « rien changé » si c'est le cas).
+- Le tout premier texte de ta réponse est exactement : `🧩 Compétence « optimisation-des-tokens » : tu vois ta consommation en direct et tu vas plus loin avec le même abonnement.`
+- **Dernière ligne**, une fois fini : `✅ Fait pour toi : …` avec ce qui a réellement changé.
 
-Parle en français simple. Un « token » est un petit morceau de mot : tout ce que Claude lit et écrit se compte en tokens. Chaque message renvoie **toute la conversation** : plus elle est longue, plus chaque message pèse, même une petite question.
+Tu fais le travail, tu ne donnes pas de cours. Chaque demande finit par un résultat concret. Parle en français simple.
 
-## Quelle partie suivre
-- « Surveille mes tokens », « combien j'ai consommé » : partie 1.
-- « Économise mes tokens », « ça consomme trop », « c'est lent » : partie 2.
-- « Passation », « repartir à neuf » : partie 3, tout de suite, sans reposer la question.
-- Limite proche ou conversation très longue : dis pourquoi en une phrase, puis propose les choix de la partie 4.
+- « Surveille mes tokens », « installe la fenêtre », « combien j'ai consommé » : partie 1.
+- « Économise mes tokens », « ça consomme trop », « j'atteins ma limite » : partie 2.
+- « Passation », « repartir à neuf », conversation très longue : partie 3.
 
-## 1. Surveiller
-Montre à l'élève où lire sa consommation :
-- **Application Claude, onglet Code** : cliquer sur l'anneau de consommation, sous la zone de message ou en bas de la barre latérale. `/context` détaille la taille de la conversation.
-- **Terminal** : `/usage` pour les limites, `/context` pour la taille de la conversation.
-- **Conversations Claude classiques** : Paramètres, puis Utilisation.
+## 1. Installer la fenêtre
+Le dossier de Claude est `$CLAUDE_CONFIG_DIR` s'il existe, sinon `~/.claude`. La fenêtre vit dans `<dossier de Claude>/mods/fenetre-tokens`.
 
-Explique ce qu'il voit : la limite des **5 heures** et celle de la **semaine** (part utilisée et remise à zéro), et la taille de la **conversation**. Le repère du cours est de 200 000 tokens par conversation : une règle de prudence, pas une limite de Claude. Tu ne vois pas ces chiffres toi-même : demande-les à l'élève s'il t'en faut un.
+**Déjà installée** (le dossier existe et les réglages le chargent, ou un autre mod affiche déjà la consommation) : dis-le et arrête-toi, n'en ajoute pas une deuxième. Si l'élève ne la voit pas, relance les contrôles de l'étape 3 et répare.
 
-## 2. Économiser
-**De ton côté :**
-1. **Adapte la longueur à la tâche.** Court pour une question simple, détaillé quand il le faut. Ne raccourcis jamais au point d'omettre une vérification ou un risque.
-2. **Ne relis pas tout.** Ouvre seulement les fichiers utiles. Si la demande est vague, pose une question au lieu d'explorer au hasard.
-3. **Garde la mémoire fine.** `AGENTS.md` reste court (moins de 200 lignes) ; les manières de faire vont dans des compétences.
-4. **Délègue le bruyant.** Pour un travail qui produit beaucoup de texte, fais rendre seulement un résumé, quand l'outil le permet.
-5. **Choisis le niveau d'effort.** Propose à l'élève de changer de modèle ou d'effort, ne le fais pas à sa place.
+**Pas installée :** demande une seule fois « J'installe la fenêtre qui montre ta consommation en direct ? Je crée un petit module sur ton ordinateur et j'ajoute une ligne aux réglages de Claude. Rien n'est envoyé sur Internet. » Si l'élève a déjà demandé l'installation ou déjà dit oui, ne redemande pas. Puis fais tout :
+1. Charge la compétence `plugin-authoring`, fournie avec Claude Code. Si elle n'existe pas, fais mettre Claude Code à jour et arrête-toi là.
+2. Crée le mod `fenetre-tokens`, affiché au-dessus de la zone de message, dans l'application (onglet Code) et le terminal :
+   - Trois jauges côte à côte. **Conversation** : tokens sur un repère de 200 000 (« 140k / 200k »). **5 heures** et **Semaine** : pourcentage utilisé et temps restant (« repart dans 3 h 48 », « repart dans 4 j 21 h »).
+   - Barres vertes sous 45 %, jaunes de 45 à 79 %, rouges à partir de 80 %. Conversation : verte sous 160k, jaune ensuite, rouge à partir de 200k avec « Plus de 200k : dis passation ».
+   - En dessous : « Coût estimé : environ 1,29 € » (1 euro = 1,0677 dollar) et un bouton « Réduire » ou « Agrandir ». Réduite, la fenêtre garde les trois chiffres et l'alerte.
+   - Uniquement les vrais chiffres de Claude Code, remis à jour à chaque mesure et toutes les 30 secondes. Un chiffre absent s'écrit « pas encore disponible ». Aucun accès à Internet, aux fichiers ou aux messages.
+   - Un test : données complètes, données absentes, plus de 200k, bouton, application et terminal.
+3. Lance `claude plugin validate` et `claude plugin test` sur le dossier (si `claude` est introuvable, utilise le programme indiqué par `CLAUDE_CODE_EXECPATH`). Corrige jusqu'à ce que tout passe.
+4. Copie `settings.json` en `settings.json.avant-fenetre`, puis ajoute le chemin complet du mod à `env.CLAUDE_CODE_PLUGIN_DIRS`, avec des `/`. S'il y a déjà un chemin, garde-le et sépare-les par `;` sur Windows, `:` sur Mac et Linux. Ne change rien d'autre et vérifie que le fichier reste valide.
+5. Dis à l'élève de quitter et rouvrir Claude, d'ouvrir une nouvelle conversation dans l'onglet Code et d'envoyer un message. Les limites 5 heures et semaine demandent un abonnement et arrivent après la première réponse.
 
-**Du côté de l'élève, sans le sermonner :**
-- **Une conversation, un sujet.** Nouveau sujet : repartir à neuf, après `sauvegarder`.
-- **Une demande précise** : le but, pour qui, le résultat attendu, les fichiers concernés. Un message complet vaut mieux que cinq petits.
-- **Corriger tôt**, dès que la réponse part dans le mauvais sens.
+Ne dis jamais que la fenêtre est installée si une étape a échoué : dis laquelle.
+
+## 2. Alléger
+1. **Tout de suite** : réponds court, ouvre seulement les fichiers utiles, sans sacrifier une vérification.
+2. **Mesure ce qui est relu à chaque message** : le nombre de lignes de `AGENTS.md` et `CLAUDE.md`, dans le dossier et dans le dossier de Claude.
+3. Au-delà de 200 lignes, ou s'il y a des doublons, prépare la version allégée : les détails vont dans les fichiers des projets, rien n'est perdu. Montre ce qui change et applique après un oui.
+4. Si la conversation est longue ou change de sujet, enchaîne avec la partie 3.
+
+Donne le résultat en lignes avant et après, jamais une économie inventée.
 
 ## 3. Passer le relais
-La règle du cours : **pas plus de 200 000 tokens par conversation**. Termine ce qui est en cours, ou note où ça s'est arrêté, puis écris la fiche :
-- **Où :** `notes/passations/AAAA-MM-JJ-sujet.md` dans le cerveau. Si une fiche existe déjà pour ce sujet, complète-la.
-- **Une page au plus :** le sujet et l'objectif ; les décisions et leur raison ; ce qui est fait, avec les fichiers ; ce qui reste à faire, dans l'ordre ; les erreurs à ne pas refaire ; les chemins et noms utiles ; la première phrase à dire pour reprendre.
-- Aucun secret (clé, mot de passe) ni donnée de client.
+Écris la fiche tout de suite, sans question :
+- **Où :** `notes/passations/AAAA-MM-JJ-sujet.md` dans le cerveau, ou dans le dossier courant s'il n'y a pas de cerveau. Une fiche existe déjà pour ce sujet : complète-la.
+- **Une page au plus :** l'objectif, les décisions et leur raison, ce qui est fait avec les fichiers, ce qui reste à faire dans l'ordre, les erreurs à ne pas refaire, la première phrase à dire.
+- Aucun secret ni donnée de client.
 
-Donne ensuite le chemin de la fiche et la phrase exacte à coller dans la nouvelle conversation : « Lis notes/passations/[nom de la fiche] et reprends là où on en était. »
-
-## 4. Proposer un choix
-Propose 2 ou 3 actions, sous forme de boutons si l'outil de questions est disponible, et attends la réponse :
-- **Repartir à neuf** : la fiche de passation d'abord, puis une conversation neuve.
-- **Résumer pour continuer** : `/compact` dans Claude Code, en disant ce qu'il faut garder.
-- **Alléger la demande** : tu la reformules en une demande précise.
-- **Attendre la remise à zéro** : tu dis quand elle a lieu, si tu as pu le lire.
-
-## Règles
-Ne donne jamais un chiffre que tu n'as pas lu dans les données de Claude ou que l'élève ne t'a pas donné, ni une économie inventée.
+Donne la phrase exacte à coller dans la nouvelle conversation : « Lis [chemin de la fiche] et reprends là où on en était. »
