@@ -21,7 +21,8 @@ Toujours **une seule source**, jamais deux copies.
 2. Donne-lui un nom en minuscules avec des tirets, **en français**, commençant par un verbe quand elle agit (`ecrire-ma-newsletter`, `verifier-mes-factures`). Si une compétence fait déjà ce travail, améliore celle-là au lieu d'en créer une autre.
 3. Écris l'en-tête : `name` et une `description` de 50 à 300 caractères : d'abord ce qu'elle fait, puis les phrases de tous les jours qui la déclenchent. La description est tout ce que Claude voit avant de charger la compétence : c'est elle qui décide quand elle se lance. Pour une action qui envoie, publie ou paie, ajoute la consigne « ne la lance que sur demande explicite ».
 4. Écris le corps en prose simple, à l'impératif, dans l'ordre : lire, agir, rendre compte, s'arrêter. Donne le but et le jugement à appliquer, pas des règles rigides ; chaque ligne doit changer ce que Claude fait. Les commandes qui tournent toujours pareil vont dans un sous-dossier `scripts/`, les longs détails dans `references/`.
-5. **Teste sur un vrai cas** maintenant, ou demande à l'utilisateur de dire une phrase de déclenchement dans une nouvelle séance. Corrige la compétence, pas seulement le résultat.
+5. **Vérifie qu'elle fait le travail.** Pour chaque phrase qui la lance, nomme le résultat concret qu'elle laisse : un fichier, un réglage, un message prêt. Si elle ne donne que des conseils ou un mode d'emploi, réécris-la avant de l'installer.
+6. **Teste sur un vrai cas** maintenant, ou demande à l'utilisateur de dire une phrase de déclenchement dans une nouvelle séance. Corrige la compétence, pas seulement le résultat.
 
 ## Améliorer
 Lis-la, trouve la ligne qui a causé le mauvais comportement (ou celle qui manque), change le moins de lignes possible, relance.
