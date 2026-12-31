@@ -1,0 +1,1 @@
+{ "description": "Fenêtre de consommation", "modules": ["./register.tsx"] }

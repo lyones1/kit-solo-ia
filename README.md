@@ -10,11 +10,18 @@ Ouvre Claude Code dans ton dossier « Mon cerveau », puis écris :
 Claude te pose quelques questions, puis demande la permission d'écrire dans le dossier `.claude` : autorise.
 
 ### Seulement la fenêtre de consommation
-Elle montre en direct la conversation, les 5 heures et la semaine, avec le temps avant remise à zéro. Dans l'application Claude sur ton ordinateur, ouvre l'onglet Code et commence une nouvelle conversation avec le réglage **Local** et un dossier de projet ordinaire (pas ton dossier personnel ni le disque C:). Écris :
+Elle montre en direct la conversation, les 5 heures et la semaine, avec ton rythme et le temps avant remise à zéro.
 
-> Installe la compétence optimisation-des-tokens de https://github.com/lyones1/kit-solo-ia pour tous mes dossiers, puis installe la fenêtre de consommation. Je suis d'accord. Si j'ai surveiller-mes-tokens, economiser-mes-tokens ou passation, supprime-les : elle les remplace.
+1. Dans l'application Claude sur ton ordinateur, onglet Code, ouvre une nouvelle conversation **Local** dans un dossier de projet.
+2. Écris :
 
-Autorise quand Claude le demande. Ensuite, quitte Claude, rouvre-le et envoie un message dans une nouvelle conversation : la fenêtre s'affiche au-dessus de la zone de message. Il faut une version récente de Claude et un abonnement. Elle ne s'affiche pas dans les fils de projet ni dans les conversations dans le nuage.
+> Installe la fenêtre de consommation de https://github.com/lyones1/kit-solo-ia
+
+3. Autorise si Claude le demande, puis ouvre une nouvelle conversation : la fenêtre est là, dans toutes tes conversations Local.
+
+Il faut une version récente de Claude et un abonnement. Elle ne s'affiche pas dans les fils de projet.
+
+**Pour Claude :** la fenêtre est déjà faite, ne la fabrique pas. Lis https://raw.githubusercontent.com/lyones1/kit-solo-ia/main/skills/optimisation-des-tokens/SKILL.md et suis sa partie 1. Si `surveiller-mes-tokens`, `economiser-mes-tokens` ou `passation` sont installées, propose de les supprimer : elle les remplace.
 
 ## Contenu
 creer-mon-cerveau, sauvegarder, ranger, annuler, mes-projets, nouveau-projet, grand-menage, brancher-un-outil, creer-une-competence, proteger-mes-cles, cuisine-moi, optimisation-des-tokens.

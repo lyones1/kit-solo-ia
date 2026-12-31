@@ -1,0 +1,9 @@
+{
+  "name": "fenetre-tokens",
+  "version": "1.0.0",
+  "description": "Montre en direct la conversation, les 5 heures et la semaine, avec le rythme et le temps avant remise à zéro.",
+  "author": { "name": "Solo'IA" },
+  "homepage": "https://github.com/lyones1/kit-solo-ia",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
