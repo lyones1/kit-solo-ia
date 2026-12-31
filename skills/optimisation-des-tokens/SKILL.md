@@ -23,11 +23,11 @@ La fenêtre est **déjà faite** : elle est livrée dans le dossier de cette com
 
    Bash (Mac, Linux, Git Bash) :
    ```bash
-   mkdir -p "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" && cd "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" && curl -fsSL https://codeload.github.com/lyones1/kit-solo-ia/tar.gz/refs/heads/main -o kit-solo-ia.tgz && tar -xzf kit-solo-ia.tgz --strip-components=2 kit-solo-ia-main/skills/optimisation-des-tokens && rm kit-solo-ia.tgz && ls optimisation-des-tokens/hooks/register.tsx
+   mkdir -p "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" && cd "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" && curl -fsSL https://codeload.github.com/lyones1/kit-solo-ia/tar.gz/refs/heads/essai-vierge -o kit-solo-ia.tgz && tar -xzf kit-solo-ia.tgz --strip-components=2 kit-solo-ia-essai-vierge/skills/optimisation-des-tokens && rm kit-solo-ia.tgz && ls optimisation-des-tokens/hooks/register.tsx
    ```
    PowerShell (Windows) :
    ```powershell
-   $c = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME\.claude" }; New-Item -ItemType Directory -Force "$c\skills" | Out-Null; Set-Location "$c\skills"; curl.exe -fsSL https://codeload.github.com/lyones1/kit-solo-ia/tar.gz/refs/heads/main -o kit-solo-ia.tgz; tar.exe -xzf kit-solo-ia.tgz --strip-components=2 kit-solo-ia-main/skills/optimisation-des-tokens; Remove-Item kit-solo-ia.tgz; Test-Path optimisation-des-tokens\hooks\register.tsx
+   $c = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME\.claude" }; New-Item -ItemType Directory -Force "$c\skills" | Out-Null; Set-Location "$c\skills"; curl.exe -fsSL https://codeload.github.com/lyones1/kit-solo-ia/tar.gz/refs/heads/essai-vierge -o kit-solo-ia.tgz; tar.exe -xzf kit-solo-ia.tgz --strip-components=2 kit-solo-ia-essai-vierge/skills/optimisation-des-tokens; Remove-Item kit-solo-ia.tgz; Test-Path optimisation-des-tokens\hooks\register.tsx
    ```
 2. **Ancienne fenêtre :** si `settings.json` du dossier de Claude contient un chemin `fenetre-tokens` dans `env.CLAUDE_CODE_PLUGIN_DIRS`, elle cacherait la nouvelle. Copie le fichier en `settings.json.avant-fenetre`, puis retire ce seul chemin. Garde les autres.
 3. **Contrôle :** `optimisation-des-tokens/.claude-plugin/plugin.json` et `optimisation-des-tokens/hooks/register.tsx` existent. Sinon, dis quelle étape a échoué, jamais que c'est installé.
@@ -39,7 +39,7 @@ D'ici, tu ne peux pas l'installer : elle va sur l'ordinateur, et son affichage d
 « Dans l'application Claude sur ton ordinateur, ouvre l'onglet Code et commence une nouvelle conversation. Choisis **Local**, puis un dossier de projet. Si tu n'en as pas, crée un dossier « Mon cerveau » dans Documents (pas ton dossier personnel ni le disque C:). Colle ce message là-bas : »
 
 ```text
-Installe la fenêtre de consommation de https://github.com/lyones1/kit-solo-ia
+Installe la fenêtre de consommation de https://github.com/lyones1/kit-solo-ia/tree/essai-vierge
 ```
 
 Arrête-toi là, sans la ligne « Fait pour toi ».
