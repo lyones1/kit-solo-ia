@@ -30,8 +30,8 @@ La fenêtre est **déjà faite** : elle est livrée dans le dossier de cette com
    $c = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME\.claude" }; New-Item -ItemType Directory -Force "$c\skills" | Out-Null; Set-Location "$c\skills"; curl.exe -fsSL https://codeload.github.com/lyones1/kit-solo-ia/tar.gz/refs/heads/main -o kit-solo-ia.tgz; tar.exe -xzf kit-solo-ia.tgz --strip-components=2 kit-solo-ia-main/skills/optimisation-des-tokens; Remove-Item kit-solo-ia.tgz; Test-Path optimisation-des-tokens\hooks\register.tsx
    ```
 2. **Ancienne fenêtre :** si `settings.json` du dossier de Claude contient un chemin `fenetre-tokens` dans `env.CLAUDE_CODE_PLUGIN_DIRS`, elle cacherait la nouvelle. Copie le fichier en `settings.json.avant-fenetre`, puis retire ce seul chemin. Garde les autres.
-3. **Contrôle :** `optimisation-des-tokens/.claude-plugin/plugin.json` et `optimisation-des-tokens/hooks/register.tsx` existent. Sinon, dis quelle étape a échoué, jamais que c'est installé.
-4. **Termine par ce seul geste :** « C'est installé. Ouvre une nouvelle conversation dans l'onglet Code, avec le réglage **Local**, et envoie "bonjour" : la fenêtre s'affiche au-dessus de la zone de message. »
+3. **Contrôle :** `optimisation-des-tokens/.claude-plugin/plugin.json` et `optimisation-des-tokens/hooks/register.tsx` existent. Sinon, dis quelle étape a échoué, jamais que c'est installé. Lis aussi la version de Claude (`claude --version`, ou le programme de `CLAUDE_CODE_EXECPATH`) : avant 2.1.287, préviens que la fenêtre ne s'affichera qu'après une mise à jour depuis claude.ai/download.
+4. **Écris la ligne « Fait pour toi », puis termine par ce seul geste, en tout dernier :** « C'est installé. Ouvre une nouvelle conversation dans l'onglet Code, avec le réglage **Local**, et envoie "bonjour" : la fenêtre s'affiche au-dessus de la zone de message. »
 
 ### Pas sur l'ordinateur
 D'ici, tu ne peux pas l'installer : elle va sur l'ordinateur, et son affichage dans les fils de projet n'est pas garanti. N'écris aucun fichier et ne demande aucun accès à un dossier. Dis-le en une phrase, puis donne ce seul geste :
